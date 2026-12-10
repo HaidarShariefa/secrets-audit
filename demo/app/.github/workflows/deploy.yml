@@ -1,0 +1,23 @@
+name: deploy
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+  push:
+    branches: [main]
+
+env:
+  DEPLOY_TOKEN: FAKE_deploy_token_0a1b2c3d4e5f6a7b
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: some-org/deploy-action@main
+        with:
+          token: ${{ secrets.DEPLOY_TOKEN }}
+      - run: |
+          echo "Deploying with key ${{ secrets.STRIPE_SECRET_KEY }}"
+          npm ci && npm test && ./deploy.sh
