@@ -1,0 +1,10 @@
+{
+  "name": "demo-shop-secure",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "test": "node --test"
+  }
+}

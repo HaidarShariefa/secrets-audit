@@ -135,6 +135,8 @@ bash demo/setup-history-demo.sh        # macOS, Linux, Git Bash
 
 Run the audit, then compare with [demo/EXPECTED_FINDINGS.md](demo/EXPECTED_FINDINGS.md).
 
+Then try [demo-secure/](demo-secure/), the fixed version of the same shop. A good audit reports no leaked secret there and does not invent one. It will still list a few honest manual-check items. See [demo-secure/EXPECTED_RESULTS.md](demo-secure/EXPECTED_RESULTS.md).
+
 ## After the report: fix, one issue at a time
 
 Paste [prompts/fix.md](prompts/fix.md). It fixes one issue per round, shows the diff, adds a test, never commits, and never rotates keys or rewrites history for you. Say "next" after each fix.
